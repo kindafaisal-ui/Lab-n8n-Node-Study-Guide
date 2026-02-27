@@ -1,0 +1,121 @@
+{
+  "name": "write a Haiku",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        0
+      ],
+      "id": "d40041de-9154-4902-8c29-9505c8c1ab0c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "write a haiku about AI & n8n"
+            },
+            {
+              "role": "system"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        32,
+        0
+      ],
+      "id": "cdb61eeb-4d58-4a66-aab8-dbd97ebf40a5",
+      "name": "Message a model",
+      "credentials": {
+        "openAiApi": {
+          "id": "NSXfFhwxQLNrwlPY",
+          "name": "OpenAi account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-5-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-5-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "Silicon minds sing\\nn-eight-n threads connections\\nTasks flow, hands grow free"
+            },
+            {
+              "role": "system",
+              "content": "you are a teacher, and you are going to evaluate a haiku in terms of creaticity and  structure"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        320,
+        0
+      ],
+      "id": "ec8067a0-1565-4f4d-b621-6f4553d0686c",
+      "name": "Message a model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "dMwFcHCfUpS9XPZI",
+          "name": "OpenAi account 5"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "0096336a-4a5b-4127-8999-2669916c4a17",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c890d048cdcd4e55138820db1ede209828a5769d51222f1039763452b394f718"
+  },
+  "id": "KqfSeV985KFVlYlL",
+  "tags": []
+}
